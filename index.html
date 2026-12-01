@@ -16,12 +16,13 @@
   --card:#171a21;
   --card2:#10131a;
   --line:#2a2f39;
-  --text:#ffffff;
+  --text:#fff;
   --muted:#9099a8;
   --blue:#3a86ff;
   --blue2:#70a7ff;
   --green:#66d28d;
   --gold:#f2cd58;
+  --red:#ff7474;
 }
 
 *{
@@ -48,7 +49,8 @@ body{
 }
 
 button,
-input{
+input,
+select{
   font-family:inherit;
 }
 
@@ -62,11 +64,6 @@ input{
     calc(110px + env(safe-area-inset-bottom));
 }
 
-
-/* =========================
-   HEADER
-========================= */
-
 h1{
   margin:5px 0 0;
   font-size:34px;
@@ -77,17 +74,12 @@ h1{
 .subtitle{
   color:#999;
   font-size:16px;
-  margin:
-    8px
-    0
-    22px;
+  margin:8px 0 22px;
   line-height:1.4;
 }
 
 
-/* =========================
-   TOP BUTTONS
-========================= */
+/* 상단 버튼 */
 
 .top-actions{
   display:flex;
@@ -100,40 +92,22 @@ h1{
   border:1px solid var(--line);
   background:#171a21;
   color:#dde3ef;
-
-  padding:
-    10px
-    14px;
-
+  padding:10px 14px;
   border-radius:12px;
-
   font-size:14px;
   font-weight:850;
-
   cursor:pointer;
 }
 
 
-/* =========================
-   DAY TABS
-========================= */
+/* DAY */
 
 .day-tabs{
   display:flex;
   gap:8px;
-
   overflow-x:auto;
-
-  margin:
-    0
-    -2px
-    20px;
-
-  padding:
-    0
-    2px
-    5px;
-
+  margin:0 -2px 20px;
+  padding:0 2px 5px;
   scrollbar-width:none;
 }
 
@@ -143,39 +117,27 @@ h1{
 
 .day-btn{
   flex:0 0 auto;
-
   border:none;
-
   background:#1b1e26;
   color:#aaa;
-
-  padding:
-    12px
-    16px;
-
+  padding:12px 16px;
   border-radius:14px;
-
   font-size:15px;
   font-weight:900;
-
   white-space:nowrap;
-
   cursor:pointer;
 }
 
 .day-btn.active{
   background:var(--blue);
-  color:white;
+  color:#fff;
 }
 
 
-/* =========================
-   CURRENT DAY CARD
-========================= */
+/* 현재 운동 */
 
 .today-card{
   width:100%;
-
   background:
     linear-gradient(
       135deg,
@@ -183,15 +145,18 @@ h1{
       #11151f
     );
 
-  border:
-    1px solid
-    #28508a;
-
+  border:1px solid #28508a;
   border-radius:21px;
-
   padding:19px;
+  margin-bottom:18px;
+}
 
-  margin-bottom:20px;
+.today-top{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:flex-start;
+  flex-wrap:wrap;
 }
 
 .today-small{
@@ -200,14 +165,10 @@ h1{
 }
 
 .today-title{
-  margin:
-    6px
-    0
-    3px;
-
+  margin:6px 0 3px;
   font-size:30px;
   font-weight:950;
-  letter-spacing:-0.5px;
+  letter-spacing:-.5px;
 }
 
 .today-sub{
@@ -216,32 +177,31 @@ h1{
 
 .today-note{
   color:#9ca8bb;
-
   font-size:14px;
-
   line-height:1.55;
-
   margin-top:8px;
 }
 
+.add-btn{
+  border:1px solid #3667a5;
+  background:#13233a;
+  color:#9ac2ff;
+  border-radius:11px;
+  padding:9px 11px;
+  font-size:13px;
+  font-weight:900;
+  cursor:pointer;
+}
 
-/* =========================
-   EXERCISE CARD
-========================= */
+
+/* 운동 카드 */
 
 .exercise{
   width:100%;
-
   background:var(--card);
-
-  border:
-    1px solid
-    var(--line);
-
+  border:1px solid var(--line);
   border-radius:18px;
-
   padding:15px;
-
   margin-bottom:15px;
 }
 
@@ -255,61 +215,37 @@ h1{
 
 .exercise-head{
   width:100%;
-
   display:flex;
   flex-wrap:wrap;
-
   align-items:flex-start;
-
   gap:10px;
 }
 
 .exercise-title-area{
-  flex:
-    1
-    1
-    210px;
-
-  min-width:0;
+  flex:1 1 210px;
 }
 
 .exercise-name{
   font-size:19px;
   font-weight:950;
-
   line-height:1.35;
-
   word-break:keep-all;
   overflow-wrap:anywhere;
 }
 
 .exercise-meta{
   color:var(--muted);
-
   font-size:13px;
-
   margin-top:5px;
 }
 
-
-/* =========================
-   TAG
-========================= */
-
 .tag{
   display:inline-block;
-
   margin-left:6px;
-
-  padding:
-    4px
-    8px;
-
+  padding:4px 8px;
   border-radius:999px;
-
   font-size:10px;
   font-weight:950;
-
   vertical-align:middle;
 }
 
@@ -323,45 +259,23 @@ h1{
   color:#f2cf55;
 }
 
-
-/* =========================
-   CARD BUTTONS
-========================= */
-
 .head-buttons{
-  flex:
-    0
-    1
-    auto;
-
+  flex:0 1 auto;
   display:flex;
   gap:6px;
-
   flex-wrap:wrap;
-
   justify-content:flex-end;
 }
 
 .mini-btn{
-  border:
-    1px solid
-    #394154;
-
+  border:1px solid #394154;
   background:#10131a;
-
   color:#8fb7ff;
-
   border-radius:9px;
-
-  padding:
-    7px
-    9px;
-
+  padding:7px 9px;
   font-size:12px;
   font-weight:850;
-
   white-space:nowrap;
-
   cursor:pointer;
 }
 
@@ -370,30 +284,23 @@ h1{
   border-color:#5a5130;
 }
 
+.delete-btn{
+  color:#ff9b9b;
+  border-color:#6a3d3d;
+}
 
-/* =========================
-   PREVIOUS
-========================= */
+
+/* 지난 기록 */
 
 .previous{
   width:100%;
-
   background:var(--card2);
-
   border-radius:11px;
-
   padding:10px;
-
-  margin:
-    11px
-    0;
-
+  margin:11px 0;
   color:#abb4c4;
-
   font-size:13px;
-
   line-height:1.6;
-
   overflow-wrap:anywhere;
 }
 
@@ -401,38 +308,30 @@ h1{
   color:var(--blue2);
 }
 
+.previous .actual-name{
+  color:#fff;
+  font-weight:850;
+}
+
 .copy-btn{
   width:100%;
-
   background:#12151b;
-
   color:#cbd2df;
-
-  border:
-    1px solid
-    #343a47;
-
+  border:1px solid #343a47;
   border-radius:9px;
-
   padding:9px;
-
   margin-bottom:11px;
-
   font-size:13px;
   font-weight:850;
-
   cursor:pointer;
 }
 
 
-/* =========================
-   SET TABLE
-========================= */
+/* 세트 입력 */
 
 .headers,
 .set-row{
   width:100%;
-
   display:grid;
 
   grid-template-columns:
@@ -442,17 +341,13 @@ h1{
     minmax(0,1fr);
 
   gap:6px;
-
   align-items:center;
 }
 
 .headers{
   color:#777;
-
   font-size:11px;
-
   text-align:center;
-
   margin-bottom:6px;
 }
 
@@ -465,112 +360,93 @@ h1{
   font-size:13px;
 }
 
-input{
+input,
+select{
   width:100%;
   max-width:100%;
-
-  border:
-    1px solid
-    #333845;
-
+  border:1px solid #333845;
   border-radius:9px;
-
   background:#0d0f14;
-
-  color:white;
-
-  padding:
-    10px
-    4px;
-
+  color:#fff;
+  padding:10px 4px;
   text-align:center;
-
   font-size:16px;
 }
 
+select{
+  text-align:left;
+}
 
-/* =========================
-   BOTTOM BUTTONS
-========================= */
+
+/* 완료 */
 
 .main-btn{
   width:100%;
-
   border:none;
-
   border-radius:14px;
-
   padding:16px;
-
   margin-top:10px;
-
   font-size:17px;
   font-weight:950;
-
   cursor:pointer;
 }
 
 .save-btn{
   background:#282d36;
-  color:white;
+  color:#fff;
 }
 
 .complete-btn{
   background:var(--blue);
-  color:white;
+  color:#fff;
 }
 
 .status{
   min-height:22px;
-
   color:var(--green);
-
   text-align:center;
-
   font-size:14px;
-
-  margin:
-    14px
-    0;
+  margin:14px 0;
 }
 
 .bottom-info{
   color:#666;
-
   text-align:center;
-
   font-size:12px;
-
   line-height:1.6;
-
   margin-top:27px;
 }
 
 
-/* =========================
-   MODAL
-========================= */
+/* REST */
+
+.rest-card{
+  background:#151820;
+  border:1px solid #292e39;
+  border-radius:18px;
+  padding:30px 16px;
+  text-align:center;
+  color:#aeb7c5;
+  margin-bottom:15px;
+}
+
+.rest-title{
+  color:#fff;
+  font-size:25px;
+  font-weight:950;
+  margin-bottom:8px;
+}
+
+
+/* MODAL */
 
 .modal{
   display:none;
-
   position:fixed;
-
   inset:0;
-
   z-index:1000;
-
-  background:
-    rgba(
-      0,
-      0,
-      0,
-      .77
-    );
-
-  padding:
-    10px;
-
+  background:rgba(0,0,0,.77);
+  padding:10px;
   overflow-y:auto;
   overflow-x:hidden;
 }
@@ -581,175 +457,128 @@ input{
 
 .modal-card{
   width:100%;
-
   max-width:680px;
-
-  margin:
-    18px
-    auto;
-
+  margin:18px auto;
   background:#14171d;
-
-  border:
-    1px solid
-    #2d323d;
-
+  border:1px solid #2d323d;
   border-radius:18px;
-
   padding:15px;
 }
 
 .modal-head{
   display:flex;
-
   align-items:center;
   justify-content:space-between;
-
   gap:10px;
 }
 
 .modal-title{
   font-size:20px;
   font-weight:950;
-
   overflow-wrap:anywhere;
 }
 
 .close-btn{
   border:none;
-
   background:#282d36;
-
-  color:white;
-
+  color:#fff;
   border-radius:9px;
-
-  padding:
-    9px
-    11px;
-
+  padding:9px 11px;
   font-weight:850;
-
   flex:0 0 auto;
 }
 
 
-/* =========================
-   HISTORY
-========================= */
+/* 기록 */
 
 .history-row{
   background:#0f1116;
-
-  border:
-    1px solid
-    #272c35;
-
+  border:1px solid #272c35;
   border-radius:11px;
-
   padding:11px;
-
-  margin:
-    10px
-    0;
+  margin:10px 0;
 }
 
 .history-date{
   color:#8f98a8;
-
   font-size:12px;
-
   margin-bottom:5px;
 }
 
 .history-day{
   font-size:17px;
-
   font-weight:950;
-
   margin-bottom:8px;
+}
+
+.history-name{
+  color:#fff;
+  font-size:14px;
+  font-weight:900;
+  margin-bottom:5px;
 }
 
 .history-sets{
   color:#d8deea;
-
   font-size:13px;
-
   line-height:1.65;
-
   overflow-wrap:anywhere;
 }
 
+.empty{
+  color:#777;
+  text-align:center;
+  padding:28px 0;
+}
 
-/* =========================
-   EDIT
-========================= */
+
+/* 편집 */
 
 .edit-grid{
   display:grid;
-
   gap:14px;
-
   margin-top:17px;
 }
 
 .edit-label{
   color:#929bab;
-
   font-size:12px;
   font-weight:850;
-
   margin-bottom:6px;
 }
 
 .edit-input{
   text-align:left;
-
   padding:12px;
-
   font-size:16px;
 }
 
 .edit-actions{
   display:flex;
-
   gap:8px;
-
   flex-wrap:wrap;
-
   margin-top:15px;
 }
 
 .edit-actions button{
-  flex:
-    1
-    1
-    130px;
-
+  flex:1 1 120px;
   border:none;
-
   border-radius:10px;
-
   padding:12px;
-
   font-size:14px;
   font-weight:900;
 }
 
-.reset-btn{
+.cancel-btn{
   background:#2b3039;
   color:#ddd;
 }
 
 .save-edit-btn{
   background:var(--blue);
-  color:white;
+  color:#fff;
 }
 
-
-/* =========================
-   SMALL IPHONE
-========================= */
 
 @media(max-width:390px){
 
@@ -787,10 +616,7 @@ input{
 
   input{
     font-size:16px;
-
-    padding:
-      10px
-      2px;
+    padding:10px 2px;
   }
 
   .mini-btn{
@@ -799,7 +625,6 @@ input{
 
 }
 </style>
-
 </head>
 
 
@@ -807,2565 +632,3403 @@ input{
 
 <div class="container">
 
-  <h1>MY WORKOUT</h1>
+<h1>MY WORKOUT</h1>
 
-  <div class="subtitle">
-    Rolling 5 Split · BACK → CHEST → LEGS → SHOULDERS → ARMS
-  </div>
-
-
-  <div class="top-actions">
-
-    <button
-      class="small-btn"
-      onclick="openAllHistory()">
-      전체 기록
-    </button>
-
-    <button
-      class="small-btn"
-      onclick="exportData()">
-      백업
-    </button>
-
-    <label
-      class="small-btn"
-      style="cursor:pointer;">
-
-      복원
-
-      <input
-        id="restoreFile"
-        type="file"
-        accept=".json,application/json"
-        hidden
-        onchange="restoreData(event)"
-      >
-
-    </label>
-
-  </div>
-
-
-  <div
-    class="day-tabs"
-    id="tabs">
-  </div>
-
-
-  <div class="today-card">
-
-    <div class="today-small">
-      CURRENT WORKOUT
-    </div>
-
-    <div
-      class="today-title"
-      id="dayTitle">
-    </div>
-
-    <div
-      class="today-sub"
-      id="daySub">
-    </div>
-
-    <div
-      class="today-note"
-      id="dayNote">
-    </div>
-
-  </div>
-
-
-  <div id="exerciseList"></div>
-
-
-  <button
-    class="main-btn save-btn"
-    onclick="saveDraft()">
-    현재 기록 임시저장
-  </button>
-
-
-  <button
-    class="main-btn complete-btn"
-    onclick="completeWorkout()">
-    운동 완료 → 다음 DAY
-  </button>
-
-
-  <div
-    class="status"
-    id="status">
-  </div>
-
-
-  <div class="bottom-info">
-
-    각 운동의 <b>편집</b> 버튼에서<br>
-
-    운동 이름과 세트 수를 직접 변경할 수 있습니다.
-
-  </div>
-
+<div class="subtitle">
+7 Day Hypertrophy Split · 기록 보존형
 </div>
 
 
-<!-- =========================
-     HISTORY MODAL
-========================= -->
+<div class="top-actions">
+
+<button
+class="small-btn"
+onclick="openAllHistory()">
+전체 기록
+</button>
+
+
+<button
+class="small-btn"
+onclick="exportData()">
+백업
+</button>
+
+
+<label
+class="small-btn"
+style="cursor:pointer">
+
+복원
+
+<input
+id="restoreFile"
+type="file"
+accept=".json,application/json"
+hidden
+onchange="restoreData(event)">
+
+</label>
+
+</div>
+
 
 <div
-  class="modal"
-  id="historyModal"
-  onclick="historyBackground(event)">
-
-  <div class="modal-card">
-
-    <div class="modal-head">
-
-      <div
-        class="modal-title"
-        id="historyTitle">
-        기록
-      </div>
-
-      <button
-        class="close-btn"
-        onclick="closeHistory()">
-        닫기
-      </button>
-
-    </div>
-
-    <div id="historyContent"></div>
-
-  </div>
-
+class="day-tabs"
+id="tabs">
 </div>
 
 
-<!-- =========================
-     EDIT MODAL
-========================= -->
+<div class="today-card">
+
+<div class="today-top">
+
+<div>
+
+<div class="today-small">
+CURRENT WORKOUT
+</div>
 
 <div
-  class="modal"
-  id="editModal"
-  onclick="editBackground(event)">
+class="today-title"
+id="dayTitle">
+</div>
 
-  <div class="modal-card">
-
-    <div class="modal-head">
-
-      <div class="modal-title">
-        운동 편집
-      </div>
-
-      <button
-        class="close-btn"
-        onclick="closeEdit()">
-        닫기
-      </button>
-
-    </div>
-
-
-    <div class="edit-grid">
-
-      <div>
-
-        <div class="edit-label">
-          운동 이름
-        </div>
-
-        <input
-          id="editName"
-          class="edit-input"
-          type="text"
-          autocomplete="off">
-
-      </div>
-
-
-      <div>
-
-        <div class="edit-label">
-          세트 수 (1~20)
-        </div>
-
-        <input
-          id="editSets"
-          class="edit-input"
-          type="number"
-          min="1"
-          max="20"
-          step="1"
-          inputmode="numeric">
-
-      </div>
-
-    </div>
-
-
-    <div class="edit-actions">
-
-      <button
-        class="reset-btn"
-        onclick="resetExercise()">
-        기본값 복원
-      </button>
-
-      <button
-        class="save-edit-btn"
-        onclick="saveExerciseEdit()">
-        저장
-      </button>
-
-    </div>
-
-  </div>
+<div
+class="today-sub"
+id="daySub">
+</div>
 
 </div>
+
+
+<button
+class="add-btn"
+id="addExerciseBtn"
+onclick="openAddExercise()">
+＋ 운동 추가
+</button>
+
+</div>
+
+
+<div
+class="today-note"
+id="dayNote">
+</div>
+
+</div>
+
+
+<div id="exerciseList"></div>
+
+
+<button
+class="main-btn save-btn"
+id="saveDraftBtn"
+onclick="saveDraft()">
+현재 기록 임시저장
+</button>
+
+
+<button
+class="main-btn complete-btn"
+id="completeBtn"
+onclick="completeWorkout()">
+운동 완료 → 다음 DAY
+</button>
+
+
+<div
+class="status"
+id="status">
+</div>
+
+
+<div class="bottom-info">
+
+운동 이름은
+<b>그날 완료 시점의 이름 그대로</b>
+기록됩니다.
+
+<br>
+
+운동을 삭제해도 과거 기록은 삭제되지 않습니다.
+
+</div>
+
+</div>
+
+
+
+<!-- HISTORY -->
+
+<div
+class="modal"
+id="historyModal"
+onclick="if(event.target.id==='historyModal')closeHistory()">
+
+<div class="modal-card">
+
+<div class="modal-head">
+
+<div
+class="modal-title"
+id="historyTitle">
+기록
+</div>
+
+<button
+class="close-btn"
+onclick="closeHistory()">
+닫기
+</button>
+
+</div>
+
+<div id="historyContent"></div>
+
+</div>
+
+</div>
+
+
+
+<!-- 운동 추가/편집 -->
+
+<div
+class="modal"
+id="exerciseModal"
+onclick="if(event.target.id==='exerciseModal')closeExerciseModal()">
+
+<div class="modal-card">
+
+<div class="modal-head">
+
+<div
+class="modal-title"
+id="exerciseModalTitle">
+운동 편집
+</div>
+
+<button
+class="close-btn"
+onclick="closeExerciseModal()">
+닫기
+</button>
+
+</div>
+
+
+<div class="edit-grid">
+
+<div>
+
+<div class="edit-label">
+운동 이름
+</div>
+
+<input
+id="editName"
+class="edit-input"
+type="text"
+autocomplete="off">
+
+</div>
+
+
+<div>
+
+<div class="edit-label">
+세트 수 (1~20)
+</div>
+
+<input
+id="editSets"
+class="edit-input"
+type="number"
+min="1"
+max="20"
+step="1"
+inputmode="numeric">
+
+</div>
+
+
+<div>
+
+<div class="edit-label">
+목표 반복수
+</div>
+
+<input
+id="editReps"
+class="edit-input"
+type="text"
+placeholder="예: 8~12">
+
+</div>
+
+
+<div>
+
+<div class="edit-label">
+구분
+</div>
+
+<select id="editTag">
+
+<option value="">
+일반
+</option>
+
+<option value="MAIN">
+MAIN
+</option>
+
+<option value="PRE">
+선행
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+
+<div class="edit-actions">
+
+<button
+class="cancel-btn"
+onclick="closeExerciseModal()">
+취소
+</button>
+
+
+<button
+class="save-edit-btn"
+onclick="saveExerciseModal()">
+저장
+</button>
+
+</div>
+
+</div>
+
+</div>
+
 
 
 <script>
 
 /* =========================
-   ROUTINE
+   기본 7일 루틴
 ========================= */
 
-const routine = [
-
-  {
-    name:"BACK",
-
-    sub:"등",
-
-    note:
-      "암풀다운 선행 · 광배 + 상부등 + 등 중앙 두께",
-
-    exercises:[
-
-      [
-        "암풀다운",
-        2,
-        "12~20",
-        "PRE"
-      ],
-
-      [
-        "어시스트 풀업",
-        5,
-        "6~10",
-        "MAIN"
-      ],
-
-      [
-        "Hammer Front High Row",
-        5,
-        "8~12",
-        "MAIN"
-      ],
-
-      [
-        "Life Fitness Strength Row (윗손잡이)",
-        4,
-        "8~12",
-        ""
-      ],
-
-      [
-        "Nautilus Row",
-        4,
-        "8~12",
-        ""
-      ],
-
-      [
-        "Hammer Iso-Lateral Row",
-        3,
-        "8~12",
-        ""
-      ],
-
-      [
-        "한팔 케이블 광배로우",
-        3,
-        "10~15",
-        ""
-      ],
-
-      [
-        "Nautilus Lat Pulldown",
-        3,
-        "8~12",
-        ""
-      ]
-
-    ]
-
-  },
-
-
-  {
-    name:"CHEST",
-
-    sub:"가슴",
-
-    note:
-      "펙덱 선행 · 윗가슴 + 중앙 두께 우선",
-
-    exercises:[
-
-      [
-        "Nautilus Pec Deck Fly",
-        3,
-        "12~20",
-        "PRE"
-      ],
-
-      [
-        "Hammer Incline Press",
-        5,
-        "6~10",
-        "MAIN"
-      ],
-
-      [
-        "Nautilus Chest Press",
-        5,
-        "8~12",
-        "MAIN"
-      ],
-
-      [
-        "플레이트로드 Chest Press",
-        4,
-        "8~12",
-        ""
-      ],
-
-      [
-        "Hammer Dip Machine",
-        4,
-        "8~12",
-        ""
-      ],
-
-      [
-        "케이블 플라이",
-        3,
-        "10~15",
-        ""
-      ],
-
-      [
-        "케이블 풀오버",
-        3,
-        "10~15",
-        ""
-      ]
-
-    ]
-
-  },
-
-
-  {
-    name:"LEGS",
-
-    sub:"하체",
-
-    note:
-      "Hack Squat + Leg Press 메인 · 대퇴사두 우선",
-
-    exercises:[
-
-      [
-        "이너타이",
-        2,
-        "12~20",
-        "PRE"
-      ],
-
-      [
-        "아웃타이",
-        2,
-        "12~20",
-        "PRE"
-      ],
-
-      [
-        "Hack Squat",
-        5,
-        "6~10",
-        "MAIN"
-      ],
-
-      [
-        "Leg Press",
-        5,
-        "10~15",
-        "MAIN"
-      ],
-
-      [
-        "Leg Extension",
-        4,
-        "10~15",
-        ""
-      ],
-
-      [
-        "Leg Curl",
-        4,
-        "8~15",
-        ""
-      ],
-
-      [
-        "Hip Thrust",
-        4,
-        "8~12",
-        ""
-      ],
-
-      [
-        "Calf Raise",
-        4,
-        "8~15",
-        ""
-      ],
-
-      [
-        "Back Extension",
-        3,
-        "10~15",
-        ""
-      ]
-
-    ]
-
-  },
-
-
-  {
-    name:"SHOULDERS",
-
-    sub:"어깨",
-
-    note:
-      "오버헤드 슈러그 예열 → 프레스 → 측면 → 후면 → 사레레 머신",
-
-    exercises:[
-
-      [
-        "Overhead Shrug",
-        2,
-        "12~20",
-        "PRE"
-      ],
-
-      [
-        "Nautilus Shoulder Press",
-        4,
-        "6~10",
-        ""
-      ],
-
-      [
-        "덤벨 Side Lateral Raise",
-        5,
-        "10~20",
-        "MAIN"
-      ],
-
-      [
-        "덤벨 Bent-over Lateral Raise",
-        4,
-        "12~20",
-        ""
-      ],
-
-      [
-        "External Rotation + 바깥쪽 Row (후면)",
-        3,
-        "12~20",
-        ""
-      ],
-
-      [
-        "Cable Cross Rear Delt Pull",
-        3,
-        "12~20",
-        ""
-      ],
-
-      [
-        "Nautilus Deltoid Raise",
-        5,
-        "10~20",
-        "MAIN"
-      ]
-
-    ]
-
-  },
-
-
-  {
-    name:"ARMS",
-
-    sub:"팔",
-
-    note:
-      "이두 + 삼두",
-
-    exercises:[
-
-      [
-        "Nautilus Biceps Curl (한팔)",
-        5,
-        "8~12",
-        "MAIN"
-      ],
-
-      [
-        "Bayesian Curl",
-        4,
-        "10~15",
-        ""
-      ],
-
-      [
-        "Rope Hammer Curl",
-        4,
-        "10~15",
-        ""
-      ],
-
-      [
-        "Cable Pushdown",
-        5,
-        "8~12",
-        "MAIN"
-      ],
-
-      [
-        "OH Cable Triceps Extension",
-        4,
-        "10~15",
-        ""
-      ],
-
-      [
-        "Cross-body Triceps Extension",
-        4,
-        "10~15",
-        ""
-      ],
-
-      [
-        "Lying Triceps Extension",
-        3,
-        "8~12",
-        ""
-      ]
-
-    ]
-
-  }
+const DEFAULT_ROUTINE = [
+
+{
+
+id:"shoulder-bi",
+
+name:"SHOULDER + BI",
+
+sub:"어깨 + 이두",
+
+note:"레이즈 중심 · 프레스 없음",
+
+rest:false,
+
+exercises:[
+
+{
+id:"sbi-extrot",
+name:"익스터널 로테이션",
+sets:2,
+reps:"15~20",
+tag:"PRE",
+aliases:[]
+},
+
+{
+id:"sbi-cable-lat",
+name:"케이블 사이드레터럴",
+sets:5,
+reps:"12~20",
+tag:"MAIN",
+aliases:[]
+},
+
+{
+id:"sbi-facepull",
+name:"페이스풀",
+sets:3,
+reps:"12~20",
+tag:"",
+aliases:[]
+},
+
+{
+id:"sbi-bayesian",
+name:"Bayesian Curl",
+sets:3,
+reps:"10~15",
+tag:"",
+aliases:[]
+},
+
+{
+id:"sbi-hammer",
+name:"로프 해머컬",
+sets:3,
+reps:"10~15",
+tag:"",
+aliases:[]
+},
+
+{
+id:"sbi-reardelt",
+name:"리어델트 머신",
+sets:5,
+reps:"12~20",
+tag:"MAIN",
+aliases:[]
+},
+
+{
+id:"sbi-biceps",
+name:"이두 머신",
+sets:3,
+reps:"8~12",
+tag:"",
+aliases:[]
+},
+
+{
+id:"sbi-db-lat",
+name:"덤벨 사이드레터럴 고반복",
+sets:3,
+reps:"15~25",
+tag:"",
+aliases:[]
+},
+
+{
+id:"sbi-rear-acc",
+name:"후면어깨 보조",
+sets:3,
+reps:"12~20",
+tag:"",
+aliases:[]
+}
+
+]
+
+},
+
+
+
+{
+
+id:"chest-tri",
+
+name:"CHEST + TRI",
+
+sub:"가슴 + 삼두",
+
+note:"가슴 우선 · 펙덱 선행",
+
+rest:false,
+
+exercises:[
+
+{
+id:"ct-pecdeck",
+name:"펙덱 플라이",
+sets:3,
+reps:"12~20",
+tag:"PRE",
+aliases:[]
+},
+
+{
+id:"ct-incline",
+name:"인클라인 프레스",
+sets:5,
+reps:"6~10",
+tag:"MAIN",
+aliases:[
+"스미스 로우인클라인",
+"인클라인프레스"
+]
+},
+
+{
+id:"ct-chestpress",
+name:"체스트프레스",
+sets:5,
+reps:"8~12",
+tag:"MAIN",
+aliases:[]
+},
+
+{
+id:"ct-dip",
+name:"딥스 머신 / 어시스트 딥스",
+sets:3,
+reps:"8~12",
+tag:"",
+aliases:[]
+},
+
+{
+id:"ct-pullover",
+name:"케이블 풀오버",
+sets:2,
+reps:"10~15",
+tag:"",
+aliases:[]
+},
+
+{
+id:"ct-fly",
+name:"케이블 플라이",
+sets:3,
+reps:"10~15",
+tag:"",
+aliases:[
+"케이블 하이→로우 플라이"
+]
+},
+
+{
+id:"ct-ohtri",
+name:"OH 삼두 익스텐션",
+sets:3,
+reps:"10~15",
+tag:"",
+aliases:[]
+},
+
+{
+id:"ct-pushdown",
+name:"케이블 푸시다운",
+sets:3,
+reps:"10~15",
+tag:"",
+aliases:[]
+},
+
+{
+id:"ct-crossbody",
+name:"한팔 크로스바디 삼두",
+sets:3,
+reps:"10~15",
+tag:"",
+aliases:[]
+}
+
+]
+
+},
+
+
+
+{
+
+id:"back-ham",
+
+name:"BACK + HAM",
+
+sub:"등 + 햄스트링",
+
+note:"광배 + 로우 · 후면사슬",
+
+rest:false,
+
+exercises:[
+
+{
+id:"bh-straightarm",
+name:"암풀다운",
+sets:2,
+reps:"12~20",
+tag:"PRE",
+aliases:[
+"스트레이트암 풀다운"
+]
+},
+
+{
+id:"bh-pullup",
+name:"풀업 / 랫풀다운",
+sets:5,
+reps:"6~10",
+tag:"MAIN",
+aliases:[
+"어시스트 풀업"
+]
+},
+
+{
+id:"bh-rowmain",
+name:"로우 머신",
+sets:5,
+reps:"8~12",
+tag:"MAIN",
+aliases:[
+"T-bar Row",
+"티바로우"
+]
+},
+
+{
+id:"bh-highrow",
+name:"한팔 하이로우",
+sets:3,
+reps:"8~12",
+tag:"",
+aliases:[
+"한팔 케이블 하이로우"
+]
+},
+
+{
+id:"bh-latrow",
+name:"한팔 광배로우",
+sets:3,
+reps:"10~15",
+tag:"",
+aliases:[
+"한팔 케이블 광배로우"
+]
+},
+
+{
+id:"bh-row2",
+name:"케이블/머신 로우",
+sets:3,
+reps:"8~12",
+tag:"",
+aliases:[
+"케이블로우",
+"케이블 로우"
+]
+},
+
+{
+id:"bh-rdl",
+name:"RDL",
+sets:5,
+reps:"6~10",
+tag:"",
+aliases:[
+"스미스 RDL"
+]
+},
+
+{
+id:"bh-legcurl",
+name:"레그컬",
+sets:3,
+reps:"8~15",
+tag:"",
+aliases:[
+"라잉 레그컬"
+]
+},
+
+{
+id:"bh-hip",
+name:"힙쓰러스트",
+sets:3,
+reps:"8~12",
+tag:"",
+aliases:[]
+}
+
+]
+
+},
+
+
+
+{
+
+id:"rest",
+
+name:"REST",
+
+sub:"휴식",
+
+note:"완전 휴식",
+
+rest:true,
+
+exercises:[]
+
+},
+
+
+
+{
+
+id:"push",
+
+name:"PUSH",
+
+sub:"어깨 + 가슴 + 삼두",
+
+note:"숄더프레스 우선",
+
+rest:false,
+
+exercises:[
+
+{
+id:"p-extrot",
+name:"익스터널 로테이션",
+sets:2,
+reps:"15~20",
+tag:"PRE",
+aliases:[]
+},
+
+{
+id:"p-shoulderpress",
+name:"숄더프레스",
+sets:5,
+reps:"6~10",
+tag:"MAIN",
+aliases:[
+"숄더프레스 머신"
+]
+},
+
+{
+id:"p-incline",
+name:"인클라인 프레스",
+sets:5,
+reps:"6~10",
+tag:"MAIN",
+aliases:[]
+},
+
+{
+id:"p-chestpress",
+name:"체스트프레스",
+sets:3,
+reps:"8~12",
+tag:"",
+aliases:[]
+},
+
+{
+id:"p-dip",
+name:"딥스 머신 / 어시스트 딥스",
+sets:3,
+reps:"8~12",
+tag:"",
+aliases:[]
+},
+
+{
+id:"p-pecdeck",
+name:"펙덱 플라이",
+sets:3,
+reps:"12~20",
+tag:"",
+aliases:[]
+},
+
+{
+id:"p-lateral",
+name:"사이드레터럴",
+sets:3,
+reps:"12~20",
+tag:"",
+aliases:[
+"케이블 사이드레터럴"
+]
+},
+
+{
+id:"p-pullover",
+name:"케이블 풀오버",
+sets:2,
+reps:"10~15",
+tag:"",
+aliases:[]
+},
+
+{
+id:"p-ohtri",
+name:"OH 삼두 익스텐션",
+sets:3,
+reps:"10~15",
+tag:"",
+aliases:[]
+},
+
+{
+id:"p-pushdown",
+name:"케이블 푸시다운",
+sets:3,
+reps:"10~15",
+tag:"",
+aliases:[]
+}
+
+]
+
+},
+
+
+
+{
+
+id:"pull-bi",
+
+name:"PULL + BI",
+
+sub:"등 + 이두",
+
+note:"등 + 후면 + 이두",
+
+rest:false,
+
+exercises:[
+
+{
+id:"pb-straightarm",
+name:"암풀다운",
+sets:2,
+reps:"12~20",
+tag:"PRE",
+aliases:[]
+},
+
+{
+id:"pb-pullup",
+name:"풀업 / 랫풀다운",
+sets:5,
+reps:"6~10",
+tag:"MAIN",
+aliases:[
+"어시스트 풀업"
+]
+},
+
+{
+id:"pb-rowmain",
+name:"로우 머신",
+sets:5,
+reps:"8~12",
+tag:"MAIN",
+aliases:[
+"T-bar Row",
+"티바로우"
+]
+},
+
+{
+id:"pb-row2",
+name:"로우",
+sets:3,
+reps:"8~12",
+tag:"",
+aliases:[
+"케이블로우 머신"
+]
+},
+
+{
+id:"pb-reardelt",
+name:"리어델트 머신",
+sets:3,
+reps:"12~20",
+tag:"",
+aliases:[]
+},
+
+{
+id:"pb-biceps",
+name:"이두 머신",
+sets:3,
+reps:"8~12",
+tag:"",
+aliases:[]
+},
+
+{
+id:"pb-latrow",
+name:"한팔 광배로우",
+sets:3,
+reps:"10~15",
+tag:"",
+aliases:[]
+},
+
+{
+id:"pb-bayesian",
+name:"Bayesian Curl",
+sets:3,
+reps:"10~15",
+tag:"",
+aliases:[]
+},
+
+{
+id:"pb-hammer",
+name:"로프 해머컬",
+sets:3,
+reps:"10~15",
+tag:"",
+aliases:[]
+}
+
+]
+
+},
+
+
+
+{
+
+id:"legs",
+
+name:"LEGS",
+
+sub:"대퇴사두 중심 하체",
+
+note:"이너/아웃타이 선행 · 쿼드 우선",
+
+rest:false,
+
+exercises:[
+
+{
+id:"l-inner",
+name:"이너타이",
+sets:2,
+reps:"12~20",
+tag:"PRE",
+aliases:[]
+},
+
+{
+id:"l-outer",
+name:"아웃타이",
+sets:2,
+reps:"12~20",
+tag:"PRE",
+aliases:[]
+},
+
+{
+id:"l-squat",
+name:"핵스쿼트 / V스쿼트",
+sets:5,
+reps:"6~10",
+tag:"MAIN",
+aliases:[
+"Hack Squat",
+"V스쿼트"
+]
+},
+
+{
+id:"l-legpress",
+name:"레그프레스",
+sets:5,
+reps:"10~15",
+tag:"MAIN",
+aliases:[
+"Leg Press"
+]
+},
+
+{
+id:"l-extension",
+name:"레그익스텐션",
+sets:3,
+reps:"10~15",
+tag:"",
+aliases:[
+"Leg Extension"
+]
+},
+
+{
+id:"l-bulgarian",
+name:"불가리안 / 런지",
+sets:3,
+reps:"8~15",
+tag:"",
+aliases:[]
+},
+
+{
+id:"l-legcurl",
+name:"레그컬",
+sets:3,
+reps:"8~15",
+tag:"",
+aliases:[
+"Leg Curl"
+]
+},
+
+{
+id:"l-calf",
+name:"카프레이즈",
+sets:3,
+reps:"10~20",
+tag:"",
+aliases:[
+"Calf Raise"
+]
+},
+
+{
+id:"l-hip",
+name:"힙쓰러스트 / 하이풋 레그프레스",
+sets:3,
+reps:"8~15",
+tag:"",
+aliases:[]
+},
+
+{
+id:"l-extension2",
+name:"레그익스텐션 고반복",
+sets:3,
+reps:"15~25",
+tag:"",
+aliases:[]
+}
+
+]
+
+}
 
 ];
 
 
-/* =========================
-   STORAGE
-========================= */
+
+/* 저장 키 */
+
+const ROUTINE_KEY =
+"routine7DynamicV4";
 
 const HISTORY_KEY =
-  "workoutHistory5";
+"workoutHistoryAllV4";
 
-const CURRENT_DAY_KEY =
-  "currentDay5";
-
-const CONFIG_KEY =
-  "routineConfig5";
+const DAY_KEY =
+"currentDay7DynamicV4";
 
 const DRAFT_PREFIX =
-  "draft5_";
+"draft7DynamicV4_";
+
+
+let routine =
+loadRoutine();
 
 
 let currentDay =
-  Number(
-    localStorage.getItem(
-      CURRENT_DAY_KEY
-    )
-    || 0
-  );
+Number(
+localStorage.getItem(DAY_KEY)
+??
+localStorage.getItem("currentDay7")
+??
+0
+);
 
 
 if(
-  !Number.isInteger(currentDay)
-  ||
-  currentDay < 0
-  ||
-  currentDay >= routine.length
+!Number.isInteger(currentDay)
+||
+currentDay < 0
+||
+currentDay >= routine.length
 ){
-  currentDay = 0;
+currentDay = 0;
 }
 
 
-let editing = null;
+let modalMode =
+"edit";
+
+let editingDayIndex =
+null;
+
+let editingExerciseId =
+null;
 
 
-/* =========================
-   HISTORY
-========================= */
+
+function clone(x){
+
+return JSON.parse(
+JSON.stringify(x)
+);
+
+}
+
+
+
+function uid(prefix="ex"){
+
+return (
+prefix
++
+"-"
++
+Date.now().toString(36)
++
+"-"
++
+Math.random()
+.toString(36)
+.slice(2,8)
+);
+
+}
+
+
+
+/* 루틴 */
+
+function loadRoutine(){
+
+try{
+
+const x =
+JSON.parse(
+localStorage.getItem(
+ROUTINE_KEY
+)
+||
+"null"
+);
+
+if(
+Array.isArray(x)
+&&
+x.length
+){
+return x;
+}
+
+}
+catch{}
+
+
+return clone(
+DEFAULT_ROUTINE
+);
+
+}
+
+
+
+function saveRoutine(){
+
+localStorage.setItem(
+ROUTINE_KEY,
+JSON.stringify(routine)
+);
+
+}
+
+
+
+/* 기록 */
 
 function getHistory(){
 
-  try{
+try{
 
-    const data =
-      JSON.parse(
-        localStorage.getItem(
-          HISTORY_KEY
-        )
-        ||
-        "[]"
-      );
+const x =
+JSON.parse(
+localStorage.getItem(
+HISTORY_KEY
+)
+||
+"[]"
+);
 
-    return Array.isArray(data)
-      ? data
-      : [];
+return Array.isArray(x)
+? x
+: [];
 
-  }
-  catch{
+}
+catch{
 
-    return [];
+return [];
 
-  }
+}
 
 }
 
 
-function setHistory(data){
 
-  localStorage.setItem(
-    HISTORY_KEY,
-    JSON.stringify(data)
-  );
+function setHistory(x){
 
-}
-
-
-/* =========================
-   CONFIG
-========================= */
-
-function getConfig(){
-
-  try{
-
-    const data =
-      JSON.parse(
-        localStorage.getItem(
-          CONFIG_KEY
-        )
-        ||
-        "{}"
-      );
-
-    return (
-      data
-      &&
-      typeof data === "object"
-    )
-      ? data
-      : {};
-
-  }
-  catch{
-
-    return {};
-
-  }
+localStorage.setItem(
+HISTORY_KEY,
+JSON.stringify(x)
+);
 
 }
 
 
-function setConfig(data){
 
-  localStorage.setItem(
-    CONFIG_KEY,
-    JSON.stringify(data)
-  );
+/* 옛날 기록 자동 합치기 */
 
-}
+function sessionKey(s){
 
-
-/* =========================
-   EXERCISE ID
-========================= */
-
-function exerciseId(
-  dayIndex,
-  exerciseIndex
+if(
+s.id
 ){
 
-  return (
-    "d" +
-    dayIndex +
-    "e" +
-    exerciseIndex
-  );
+return (
+"id:"
++
+s.id
+);
 
 }
 
 
-/* =========================
-   EXERCISE VIEW
-========================= */
+return (
+"fallback:"
++
+[
+s.ts || "",
+s.date || "",
+s.day || "",
+JSON.stringify(
+s.exercises || []
+)
+]
+.join("|")
+);
 
-function getExercise(
-  dayIndex,
-  exerciseIndex
+}
+
+
+
+function migrateHistory(){
+
+const sources = [
+
+HISTORY_KEY,
+
+"workoutHistory7",
+
+"workoutHistory5",
+
+"workoutHistory"
+
+];
+
+
+const all = [];
+
+
+for(
+const key
+of
+sources
 ){
 
-  const base =
-    routine[
-      dayIndex
-    ].exercises[
-      exerciseIndex
-    ];
+try{
 
+const data =
+JSON.parse(
+localStorage.getItem(key)
+||
+"[]"
+);
 
-  const id =
-    exerciseId(
-      dayIndex,
-      exerciseIndex
-    );
+if(
+Array.isArray(data)
+){
 
+all.push(
+...data
+);
 
-  const config =
-    getConfig()[id]
-    ||
-    {};
+}
 
-
-  const configuredSets =
-    parseInt(
-      config.sets,
-      10
-    );
-
-
-  const sets =
-    (
-      Number.isInteger(
-        configuredSets
-      )
-      &&
-      configuredSets >= 1
-      &&
-      configuredSets <= 20
-    )
-
-      ? configuredSets
-
-      : base[1];
-
-
-  const name =
-    (
-      typeof config.name === "string"
-      &&
-      config.name.trim()
-    )
-
-      ? config.name.trim()
-
-      : base[0];
-
-
-  const aliases = [
-
-    base[0],
-
-    ...(
-      Array.isArray(
-        config.aliases
-      )
-
-        ? config.aliases
-
-        : []
-    ),
-
-    config.name
-
-  ]
-  .filter(Boolean);
-
-
-  return {
-
-    id,
-
-    name,
-
-    sets,
-
-    reps:base[2],
-
-    tag:base[3],
-
-    baseName:base[0],
-
-    baseSets:base[1],
-
-    aliases:[
-      ...new Set(
-        aliases
-      )
-    ]
-
-  };
+}
+catch{}
 
 }
 
 
-/* =========================
-   DRAFT
-========================= */
+const seen =
+new Set();
+
+
+const merged =
+[];
+
+
+for(
+const session
+of
+all
+){
+
+const key =
+sessionKey(session);
+
+
+if(
+seen.has(key)
+){
+continue;
+}
+
+
+seen.add(key);
+
+merged.push(
+session
+);
+
+}
+
+
+merged.sort(
+(a,b) =>
+(Number(a.ts)||0)
+-
+(Number(b.ts)||0)
+);
+
+
+setHistory(
+merged
+);
+
+}
+
+
+migrateHistory();
+
+
+
+/* 현재 DAY */
+
+function currentDayObj(){
+
+return routine[
+currentDay
+];
+
+}
+
+
+
+/* 임시저장 */
 
 function draftKey(){
 
-  return (
-    DRAFT_PREFIX
-    +
-    routine[
-      currentDay
-    ].name
-  );
+return (
+DRAFT_PREFIX
++
+currentDayObj().id
+);
 
 }
+
 
 
 function getDraft(){
 
-  try{
+try{
 
-    return JSON.parse(
-      localStorage.getItem(
-        draftKey()
-      )
-      ||
-      "null"
-    );
+return JSON.parse(
+localStorage.getItem(
+draftKey()
+)
+||
+"null"
+);
 
-  }
-  catch{
+}
+catch{
 
-    return null;
+return null;
 
-  }
+}
 
 }
 
 
-/* =========================
-   UTIL
-========================= */
 
-function escapeHTML(value){
+function saveDraftData(data){
 
-  return String(
-    value ?? ""
-  )
-
-  .replace(
-    /&/g,
-    "&amp;"
-  )
-
-  .replace(
-    /</g,
-    "&lt;"
-  )
-
-  .replace(
-    /"/g,
-    "&quot;"
-  );
+localStorage.setItem(
+draftKey(),
+JSON.stringify(data)
+);
 
 }
 
 
-function showValue(value){
 
-  if(
-    value === 0
-    ||
-    value === "0"
-  ){
-    return "0";
-  }
+function clearDraft(){
 
-  return value
-    ? value
-    : "-";
+localStorage.removeItem(
+draftKey()
+);
 
 }
 
 
-function formatSet(
-  set,
-  index
+
+/* UTIL */
+
+function esc(v){
+
+return String(
+v ?? ""
+)
+
+.replace(
+/&/g,
+"&amp;"
+)
+
+.replace(
+/</g,
+"&lt;"
+)
+
+.replace(
+/"/g,
+"&quot;"
+);
+
+}
+
+
+
+function val(v){
+
+if(
+v === 0
+||
+v === "0"
+){
+return "0";
+}
+
+
+return v
+? String(v)
+: "-";
+
+}
+
+
+
+function fmtSet(
+set,
+index
 ){
 
-  return (
-    `${index + 1}세트 ` +
-    `${showValue(set.weight)}kg × ` +
-    `${showValue(set.reps)}회 · ` +
-    `RIR ${showValue(set.rir)}`
-  );
+return (
+`${index+1}세트 `
++
+`${val(set.weight)}kg × `
++
+`${val(set.reps)}회 · `
++
+`RIR ${val(set.rir)}`
+);
 
 }
 
 
-/* =========================
-   EXERCISE HISTORY
-========================= */
-
-function getExerciseHistory(
-  dayIndex,
-  exerciseIndex
-){
-
-  const exercise =
-    getExercise(
-      dayIndex,
-      exerciseIndex
-    );
-
-
-  return getHistory()
-
-    .filter(
-      session =>
-        session.day ===
-        routine[
-          dayIndex
-        ].name
-    )
-
-    .map(
-      session => {
-
-        const found =
-          (
-            session.exercises
-            ||
-            []
-          )
-
-          .find(
-            record =>
-              record.id ===
-              exercise.id
-
-              ||
-
-              exercise.aliases
-              .includes(
-                record.name
-              )
-          );
-
-
-        if(!found){
-          return null;
-        }
-
-
-        return {
-
-          date:
-            session.date,
-
-          sets:
-            found.sets
-            ||
-            []
-
-        };
-
-      }
-    )
-
-    .filter(Boolean);
-
-}
-
-
-function getLastExercise(
-  dayIndex,
-  exerciseIndex
-){
-
-  const records =
-    getExerciseHistory(
-      dayIndex,
-      exerciseIndex
-    );
-
-
-  if(
-    !records.length
-  ){
-    return null;
-  }
-
-
-  return records[
-    records.length - 1
-  ];
-
-}
-
-
-/* =========================
-   TABS
-========================= */
-
-function renderTabs(){
-
-  const tabs =
-    document.getElementById(
-      "tabs"
-    );
-
-
-  tabs.innerHTML = "";
-
-
-  routine.forEach(
-    (
-      day,
-      index
-    ) => {
-
-      const button =
-        document.createElement(
-          "button"
-        );
-
-
-      button.className =
-        "day-btn"
-        +
-        (
-          index === currentDay
-            ? " active"
-            : ""
-        );
-
-
-      button.innerText =
-        day.name;
-
-
-      button.onclick =
-        () => {
-
-          currentDay =
-            index;
-
-
-          localStorage.setItem(
-            CURRENT_DAY_KEY,
-            currentDay
-          );
-
-
-          render();
-
-
-          window.scrollTo({
-            top:0,
-            behavior:"smooth"
-          });
-
-        };
-
-
-      tabs.appendChild(
-        button
-      );
-
-    }
-  );
-
-}
-
-
-/* =========================
-   TAG
-========================= */
 
 function tagHTML(tag){
 
-  if(
-    tag === "MAIN"
-  ){
+if(
+tag === "MAIN"
+){
 
-    return `
-      <span class="tag main">
-        MAIN
-      </span>
-    `;
-
-  }
-
-
-  if(
-    tag === "PRE"
-  ){
-
-    return `
-      <span class="tag pre">
-        선행
-      </span>
-    `;
-
-  }
-
-
-  return "";
+return `
+<span class="tag main">
+MAIN
+</span>
+`;
 
 }
 
 
-/* =========================
-   RENDER
-========================= */
+if(
+tag === "PRE"
+){
+
+return `
+<span class="tag pre">
+선행
+</span>
+`;
+
+}
+
+
+return "";
+
+}
+
+
+
+function aliasesFor(ex){
+
+return [
+...new Set(
+[
+ex.name,
+...(
+Array.isArray(ex.aliases)
+? ex.aliases
+: []
+)
+]
+.filter(Boolean)
+)
+];
+
+}
+
+
+
+/* 과거 운동 찾기 */
+
+function findExerciseRecord(
+session,
+exercise
+){
+
+const names =
+aliasesFor(exercise);
+
+
+return (
+session.exercises
+||
+[]
+)
+
+.find(
+record =>
+
+record.slotId === exercise.id
+
+||
+
+record.id === exercise.id
+
+||
+
+names.includes(
+record.name
+)
+
+)
+
+||
+null;
+
+}
+
+
+
+function exerciseHistory(
+dayObj,
+exercise
+){
+
+return getHistory()
+
+.filter(
+session =>
+
+session.dayId ===
+dayObj.id
+
+||
+
+session.day ===
+dayObj.name
+
+)
+
+.map(
+session => {
+
+const record =
+findExerciseRecord(
+session,
+exercise
+);
+
+
+if(
+!record
+){
+return null;
+}
+
+
+return {
+
+date:
+session.date || "",
+
+ts:
+session.ts || 0,
+
+name:
+record.name
+||
+exercise.name,
+
+sets:
+record.sets
+||
+[]
+
+};
+
+}
+)
+
+.filter(Boolean);
+
+}
+
+
+
+function lastExercise(
+dayObj,
+exercise
+){
+
+const history =
+exerciseHistory(
+dayObj,
+exercise
+);
+
+
+return history.length
+?
+history[
+history.length - 1
+]
+:
+null;
+
+}
+
+
+
+/* DAY TAB */
+
+function renderTabs(){
+
+const tabs =
+document.getElementById(
+"tabs"
+);
+
+
+tabs.innerHTML =
+"";
+
+
+routine.forEach(
+(day,index) => {
+
+const button =
+document.createElement(
+"button"
+);
+
+
+button.className =
+"day-btn"
++
+(
+index === currentDay
+? " active"
+: ""
+);
+
+
+button.textContent =
+day.name;
+
+
+button.onclick =
+() => {
+
+preserveDraftQuiet();
+
+
+currentDay =
+index;
+
+
+localStorage.setItem(
+DAY_KEY,
+currentDay
+);
+
+
+render();
+
+
+scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+};
+
+
+tabs.appendChild(
+button
+);
+
+}
+);
+
+}
+
+
+
+/* 화면 */
 
 function render(){
 
-  renderTabs();
+renderTabs();
 
 
-  const day =
-    routine[
-      currentDay
-    ];
+const day =
+currentDayObj();
 
 
-  const draft =
-    getDraft();
+document.getElementById(
+"dayTitle"
+).textContent =
+day.name;
 
 
-  document.getElementById(
-    "dayTitle"
-  ).innerText =
-    day.name;
+document.getElementById(
+"daySub"
+).textContent =
+day.sub || "";
 
 
-  document.getElementById(
-    "daySub"
-  ).innerText =
-    day.sub;
+document.getElementById(
+"dayNote"
+).textContent =
+day.note || "";
 
 
-  document.getElementById(
-    "dayNote"
-  ).innerText =
-    day.note;
+document.getElementById(
+"addExerciseBtn"
+).style.display =
+day.rest
+? "none"
+: "";
 
 
-  const list =
-    document.getElementById(
-      "exerciseList"
-    );
+document.getElementById(
+"saveDraftBtn"
+).style.display =
+day.rest
+? "none"
+: "";
 
 
-  list.innerHTML = "";
+document.getElementById(
+"completeBtn"
+).textContent =
+day.rest
 
+? "휴식 완료 → 다음 DAY"
 
-  day.exercises.forEach(
-    (
-      baseExercise,
-      exerciseIndex
-    ) => {
+: "운동 완료 → 다음 DAY";
 
-      const exercise =
-        getExercise(
-          currentDay,
-          exerciseIndex
-        );
 
+const list =
+document.getElementById(
+"exerciseList"
+);
 
-      const previous =
-        getLastExercise(
-          currentDay,
-          exerciseIndex
-        );
 
+list.innerHTML =
+"";
 
-      const card =
-        document.createElement(
-          "div"
-        );
 
+if(
+day.rest
+){
 
-      card.className =
-        "exercise"
-        +
-        (
-          exercise.tag === "MAIN"
-            ? " main"
-            :
-          exercise.tag === "PRE"
-            ? " pre"
-            :
-            ""
-        );
+list.innerHTML =
+`
 
+<div class="rest-card">
 
-      let previousHTML =
-        `
-          <div class="previous">
-            지난 기록 없음
-          </div>
-        `;
+<div class="rest-title">
+REST DAY
+</div>
 
+<div>
+휴식 후 다음 DAY로 넘기면 됩니다.
+</div>
 
-      if(
-        previous
-      ){
+</div>
 
-        previousHTML =
-          `
-            <div class="previous">
+`;
 
-              <strong>
-                지난 기록 ·
-                ${previous.date}
-              </strong>
-
-              <br>
-
-              ${
-                previous.sets
-                .map(
-                  formatSet
-                )
-                .join(
-                  "<br>"
-                )
-              }
-
-            </div>
-          `;
-
-      }
-
-
-      let rows =
-        "";
-
-
-      for(
-        let setIndex = 0;
-        setIndex < exercise.sets;
-        setIndex++
-      ){
-
-        const saved =
-          draft
-          ?.exercises
-          ?.[exerciseIndex]
-          ?.sets
-          ?.[setIndex]
-          ||
-          {};
-
-
-        rows +=
-          `
-
-            <div class="set-row">
-
-              <div class="set-number">
-                ${setIndex + 1}
-              </div>
-
-
-              <input
-                id="weight-${exerciseIndex}-${setIndex}"
-                type="number"
-                step="0.5"
-                inputmode="decimal"
-                placeholder="kg"
-                value="${escapeHTML(saved.weight)}"
-              >
-
-
-              <input
-                id="reps-${exerciseIndex}-${setIndex}"
-                type="number"
-                step="1"
-                inputmode="numeric"
-                placeholder="회"
-                value="${escapeHTML(saved.reps)}"
-              >
-
-
-              <input
-                id="rir-${exerciseIndex}-${setIndex}"
-                type="number"
-                step="1"
-                inputmode="numeric"
-                placeholder="RIR"
-                value="${escapeHTML(saved.rir)}"
-              >
-
-            </div>
-
-          `;
-
-      }
-
-
-      card.innerHTML =
-        `
-
-          <div class="exercise-head">
-
-            <div class="exercise-title-area">
-
-              <div class="exercise-name">
-
-                ${exercise.name}
-
-                ${tagHTML(exercise.tag)}
-
-              </div>
-
-              <div class="exercise-meta">
-
-                ${exercise.sets}세트
-                ·
-                ${exercise.reps}회
-
-              </div>
-
-            </div>
-
-
-            <div class="head-buttons">
-
-              <button
-                class="mini-btn edit-btn"
-                onclick="openEdit(
-                  ${currentDay},
-                  ${exerciseIndex}
-                )">
-
-                편집
-
-              </button>
-
-
-              <button
-                class="mini-btn"
-                onclick="openExerciseHistory(
-                  ${currentDay},
-                  ${exerciseIndex}
-                )">
-
-                기록 보기
-
-              </button>
-
-            </div>
-
-          </div>
-
-
-          ${previousHTML}
-
-
-          ${
-            previous
-
-              ?
-
-            `
-
-              <button
-                class="copy-btn"
-                onclick="copyLast(
-                  ${exerciseIndex}
-                )">
-
-                지난 기록 불러오기
-
-              </button>
-
-            `
-
-              :
-
-            ""
-          }
-
-
-          <div class="headers">
-
-            <div></div>
-
-            <div>
-              KG
-            </div>
-
-            <div>
-              REPS
-            </div>
-
-            <div>
-              RIR
-            </div>
-
-          </div>
-
-
-          ${rows}
-
-        `;
-
-
-      list.appendChild(
-        card
-      );
-
-    }
-  );
+return;
 
 }
 
 
-/* =========================
-   COLLECT
-========================= */
-
-function collectWorkout(){
-
-  const day =
-    routine[
-      currentDay
-    ];
+const draft =
+getDraft();
 
 
-  const exercises =
-    [];
+for(
+const exercise
+of
+day.exercises
+){
+
+const previous =
+lastExercise(
+day,
+exercise
+);
 
 
-  day.exercises.forEach(
-    (
-      baseExercise,
-      exerciseIndex
-    ) => {
-
-      const exercise =
-        getExercise(
-          currentDay,
-          exerciseIndex
-        );
+const card =
+document.createElement(
+"div"
+);
 
 
-      const sets =
-        [];
+card.className =
+"exercise"
++
+(
+exercise.tag === "MAIN"
+
+? " main"
+
+:
+exercise.tag === "PRE"
+
+? " pre"
+
+: ""
+);
 
 
-      for(
-        let setIndex = 0;
-        setIndex < exercise.sets;
-        setIndex++
-      ){
+let previousHTML =
+`
 
-        sets.push({
+<div class="previous">
+지난 기록 없음
+</div>
 
-          weight:
-            document.getElementById(
-              `weight-${exerciseIndex}-${setIndex}`
-            ).value,
-
-          reps:
-            document.getElementById(
-              `reps-${exerciseIndex}-${setIndex}`
-            ).value,
-
-          rir:
-            document.getElementById(
-              `rir-${exerciseIndex}-${setIndex}`
-            ).value
-
-        });
-
-      }
+`;
 
 
-      exercises.push({
+if(
+previous
+){
 
-        id:
-          exercise.id,
+previousHTML =
+`
 
-        name:
-          exercise.name,
+<div class="previous">
 
-        sets
+<strong>
+지난 기록 ·
+${esc(previous.date)}
+</strong>
 
-      });
+<br>
 
-    }
-  );
+<span class="actual-name">
+${esc(previous.name)}
+</span>
 
+<br>
 
-  return {
+${
+previous.sets
+.map(fmtSet)
+.join("<br>")
+}
 
-    day:
-      day.name,
+</div>
 
-    exercises
-
-  };
+`;
 
 }
 
 
-/* =========================
-   DRAFT SAVE
-========================= */
+let rows =
+"";
+
+
+const savedSets =
+draft
+?.values
+?.[exercise.id]
+||
+[];
+
+
+for(
+let index = 0;
+index < exercise.sets;
+index++
+){
+
+const set =
+savedSets[index]
+||
+{};
+
+
+rows +=
+`
+
+<div class="set-row">
+
+<div class="set-number">
+${index+1}
+</div>
+
+
+<input
+id="w-${exercise.id}-${index}"
+type="number"
+step="0.5"
+inputmode="decimal"
+placeholder="kg"
+value="${esc(set.weight)}"
+>
+
+
+<input
+id="r-${exercise.id}-${index}"
+type="number"
+step="1"
+inputmode="numeric"
+placeholder="회"
+value="${esc(set.reps)}"
+>
+
+
+<input
+id="rir-${exercise.id}-${index}"
+type="number"
+step="1"
+inputmode="numeric"
+placeholder="RIR"
+value="${esc(set.rir)}"
+>
+
+</div>
+
+`;
+
+}
+
+
+card.innerHTML =
+`
+
+<div class="exercise-head">
+
+
+<div class="exercise-title-area">
+
+<div class="exercise-name">
+
+${esc(exercise.name)}
+
+${tagHTML(exercise.tag)}
+
+</div>
+
+<div class="exercise-meta">
+
+${exercise.sets}세트
+·
+${esc(exercise.reps || "")}회
+
+</div>
+
+</div>
+
+
+<div class="head-buttons">
+
+<button
+class="mini-btn edit-btn"
+onclick="openEditExercise('${exercise.id}')">
+
+편집
+
+</button>
+
+
+<button
+class="mini-btn"
+onclick="openExerciseHistory('${exercise.id}')">
+
+기록 보기
+
+</button>
+
+
+<button
+class="mini-btn delete-btn"
+onclick="deleteExercise('${exercise.id}')">
+
+삭제
+
+</button>
+
+</div>
+
+</div>
+
+
+${previousHTML}
+
+
+${
+previous
+?
+
+`
+
+<button
+class="copy-btn"
+onclick="copyLast('${exercise.id}')">
+
+지난 기록 불러오기
+
+</button>
+
+`
+
+:
+""
+}
+
+
+<div class="headers">
+
+<div></div>
+
+<div>
+KG
+</div>
+
+<div>
+REPS
+</div>
+
+<div>
+RIR
+</div>
+
+</div>
+
+
+${rows}
+
+`;
+
+
+list.appendChild(
+card
+);
+
+}
+
+}
+
+
+
+/* DRAFT */
+
+function collectDraft(){
+
+const day =
+currentDayObj();
+
+
+const values =
+{};
+
+
+for(
+const exercise
+of
+day.exercises
+){
+
+values[
+exercise.id
+] = [];
+
+
+for(
+let index=0;
+index<exercise.sets;
+index++
+){
+
+values[
+exercise.id
+]
+.push({
+
+weight:
+document.getElementById(
+`w-${exercise.id}-${index}`
+)?.value
+||
+"",
+
+reps:
+document.getElementById(
+`r-${exercise.id}-${index}`
+)?.value
+||
+"",
+
+rir:
+document.getElementById(
+`rir-${exercise.id}-${index}`
+)?.value
+||
+""
+
+});
+
+}
+
+}
+
+
+return {
+
+dayId:
+day.id,
+
+values,
+
+savedAt:
+new Date()
+.toLocaleString(
+"ko-KR"
+)
+
+};
+
+}
+
+
+
+function preserveDraftQuiet(){
+
+const day =
+currentDayObj();
+
+
+if(
+day.rest
+){
+return;
+}
+
+
+try{
+
+saveDraftData(
+collectDraft()
+);
+
+}
+catch{}
+
+}
+
+
 
 function saveDraft(){
 
-  const data =
-    collectWorkout();
+if(
+currentDayObj().rest
+){
+return;
+}
 
 
-  data.savedAt =
-    new Date()
-    .toLocaleString(
-      "ko-KR"
-    );
+saveDraftData(
+collectDraft()
+);
 
 
-  localStorage.setItem(
-    draftKey(),
-    JSON.stringify(data)
-  );
-
-
-  document.getElementById(
-    "status"
-  ).innerText =
-    "✓ 임시저장 완료";
+document.getElementById(
+"status"
+).textContent =
+"✓ 임시저장 완료";
 
 }
 
 
-/* =========================
-   COPY LAST
-========================= */
 
-function copyLast(
-  exerciseIndex
+/* 최종 운동 기록 */
+
+function collectSession(){
+
+const day =
+currentDayObj();
+
+
+const exercises =
+[];
+
+
+for(
+const exercise
+of
+day.exercises
 ){
 
-  const previous =
-    getLastExercise(
-      currentDay,
-      exerciseIndex
-    );
+const sets =
+[];
 
 
-  if(
-    !previous
-  ){
-    return;
-  }
+for(
+let index=0;
+index<exercise.sets;
+index++
+){
 
+sets.push({
 
-  previous.sets.forEach(
-    (
-      set,
-      index
-    ) => {
+weight:
+document.getElementById(
+`w-${exercise.id}-${index}`
+)?.value
+||
+"",
 
-      const weight =
-        document.getElementById(
-          `weight-${exerciseIndex}-${index}`
-        );
+reps:
+document.getElementById(
+`r-${exercise.id}-${index}`
+)?.value
+||
+"",
 
+rir:
+document.getElementById(
+`rir-${exercise.id}-${index}`
+)?.value
+||
+""
 
-      const reps =
-        document.getElementById(
-          `reps-${exerciseIndex}-${index}`
-        );
-
-
-      const rir =
-        document.getElementById(
-          `rir-${exerciseIndex}-${index}`
-        );
-
-
-      if(weight){
-        weight.value =
-          set.weight
-          ??
-          "";
-      }
-
-
-      if(reps){
-        reps.value =
-          set.reps
-          ??
-          "";
-      }
-
-
-      if(rir){
-        rir.value =
-          set.rir
-          ??
-          "";
-      }
-
-    }
-  );
-
-
-  saveDraft();
+});
 
 }
 
 
-/* =========================
-   COMPLETE
-========================= */
+exercises.push({
+
+slotId:
+exercise.id,
+
+/*
+중요:
+그날 실제 화면에 써 있던
+운동 이름을 그대로 저장
+*/
+name:
+exercise.name,
+
+sets
+
+});
+
+}
+
+
+return {
+
+dayId:
+day.id,
+
+day:
+day.name,
+
+exercises
+
+};
+
+}
+
+
 
 function completeWorkout(){
 
-  const workout =
-    collectWorkout();
+const day =
+currentDayObj();
 
 
-  const hasData =
-    workout.exercises.some(
-      exercise =>
-        exercise.sets.some(
-          set =>
-            set.weight !== ""
-            ||
-            set.reps !== ""
-            ||
-            set.rir !== ""
-        )
-    );
-
-
-  if(
-    !hasData
-    &&
-    !confirm(
-      "입력된 기록이 없습니다. 그래도 완료할까요?"
-    )
-  ){
-    return;
-  }
-
-
-  const now =
-    Date.now();
-
-
-  workout.ts =
-    now;
-
-
-  workout.id =
-    workout.day
-    +
-    "-"
-    +
-    now;
-
-
-  workout.date =
-    new Date(
-      now
-    )
-    .toLocaleString(
-      "ko-KR"
-    );
-
-
-  const history =
-    getHistory();
-
-
-  history.push(
-    workout
-  );
-
-
-  setHistory(
-    history
-  );
-
-
-  localStorage.removeItem(
-    draftKey()
-  );
-
-
-  currentDay =
-    (
-      currentDay + 1
-    )
-    %
-    routine.length;
-
-
-  localStorage.setItem(
-    CURRENT_DAY_KEY,
-    currentDay
-  );
-
-
-  document.getElementById(
-    "status"
-  ).innerText =
-    "✓ 운동 완료 · 다음 DAY";
-
-
-  render();
-
-
-  window.scrollTo({
-    top:0,
-    behavior:"smooth"
-  });
-
-}
-
-
-/* =========================
-   EDIT OPEN
-========================= */
-
-function openEdit(
-  dayIndex,
-  exerciseIndex
+if(
+day.rest
 ){
 
-  try{
-
-    saveDraft();
-
-  }
-  catch{}
-
-
-  editing = {
-
-    dayIndex,
-
-    exerciseIndex
-
-  };
+currentDay =
+(
+currentDay + 1
+)
+%
+routine.length;
 
 
-  const exercise =
-    getExercise(
-      dayIndex,
-      exerciseIndex
-    );
+localStorage.setItem(
+DAY_KEY,
+currentDay
+);
 
 
-  document.getElementById(
-    "editName"
-  ).value =
-    exercise.name;
+render();
 
 
-  document.getElementById(
-    "editSets"
-  ).value =
-    exercise.sets;
+scrollTo({
+top:0,
+behavior:"smooth"
+});
 
 
-  document.getElementById(
-    "editModal"
-  ).classList.add(
-    "show"
-  );
+return;
 
 }
 
 
-/* =========================
-   EDIT CLOSE
-========================= */
-
-function closeEdit(){
-
-  document.getElementById(
-    "editModal"
-  ).classList.remove(
-    "show"
-  );
+const session =
+collectSession();
 
 
-  editing =
-    null;
+const hasData =
+session.exercises.some(
+exercise =>
+exercise.sets.some(
+set =>
+set.weight !== ""
+||
+set.reps !== ""
+||
+set.rir !== ""
+)
+);
+
+
+if(
+!hasData
+&&
+!confirm(
+"입력된 기록이 없습니다. 그래도 완료할까요?"
+)
+){
+return;
+}
+
+
+const now =
+Date.now();
+
+
+session.ts =
+now;
+
+
+session.id =
+`${session.dayId}-${now}`;
+
+
+session.date =
+new Date(now)
+.toLocaleString(
+"ko-KR"
+);
+
+
+const history =
+getHistory();
+
+
+history.push(
+session
+);
+
+
+setHistory(
+history
+);
+
+
+clearDraft();
+
+
+currentDay =
+(
+currentDay + 1
+)
+%
+routine.length;
+
+
+localStorage.setItem(
+DAY_KEY,
+currentDay
+);
+
+
+document.getElementById(
+"status"
+).textContent =
+"✓ 운동 완료 · 실제 운동명까지 저장";
+
+
+render();
+
+
+scrollTo({
+top:0,
+behavior:"smooth"
+});
 
 }
 
 
-function editBackground(
-  event
+
+/* 지난 기록 불러오기 */
+
+function copyLast(
+exerciseId
 ){
 
-  if(
-    event.target.id ===
-    "editModal"
-  ){
+const day =
+currentDayObj();
 
-    closeEdit();
 
-  }
+const exercise =
+day.exercises.find(
+x =>
+x.id === exerciseId
+);
+
+
+if(
+!exercise
+){
+return;
+}
+
+
+const previous =
+lastExercise(
+day,
+exercise
+);
+
+
+if(
+!previous
+){
+return;
+}
+
+
+previous.sets.forEach(
+(set,index) => {
+
+const weight =
+document.getElementById(
+`w-${exercise.id}-${index}`
+);
+
+
+const reps =
+document.getElementById(
+`r-${exercise.id}-${index}`
+);
+
+
+const rir =
+document.getElementById(
+`rir-${exercise.id}-${index}`
+);
+
+
+if(weight){
+weight.value =
+set.weight ?? "";
+}
+
+
+if(reps){
+reps.value =
+set.reps ?? "";
+}
+
+
+if(rir){
+rir.value =
+set.rir ?? "";
+}
+
+}
+);
+
+
+saveDraft();
 
 }
 
 
-/* =========================
-   SAVE EDIT
-========================= */
 
-function saveExerciseEdit(){
+/* 운동 추가 */
 
-  if(
-    !editing
-  ){
-    return;
-  }
+function openAddExercise(){
+
+preserveDraftQuiet();
 
 
-  const {
-    dayIndex,
-    exerciseIndex
-  } =
-    editing;
+modalMode =
+"add";
 
 
-  const exercise =
-    getExercise(
-      dayIndex,
-      exerciseIndex
-    );
+editingDayIndex =
+currentDay;
 
 
-  const newName =
-    document.getElementById(
-      "editName"
-    ).value.trim();
+editingExerciseId =
+null;
 
 
-  const newSets =
-    parseInt(
-      document.getElementById(
-        "editSets"
-      ).value,
-      10
-    );
+document.getElementById(
+"exerciseModalTitle"
+).textContent =
+"운동 추가";
 
 
-  if(
-    !newName
-  ){
-
-    alert(
-      "운동 이름을 입력하세요."
-    );
-
-    return;
-  }
+document.getElementById(
+"editName"
+).value =
+"";
 
 
-  if(
-    !Number.isInteger(newSets)
-    ||
-    newSets < 1
-    ||
-    newSets > 20
-  ){
-
-    alert(
-      "세트 수는 1~20 사이로 입력하세요."
-    );
-
-    return;
-  }
+document.getElementById(
+"editSets"
+).value =
+3;
 
 
-  const config =
-    getConfig();
+document.getElementById(
+"editReps"
+).value =
+"8~12";
 
 
-  const oldConfig =
-    config[
-      exercise.id
-    ]
-    ||
-    {};
+document.getElementById(
+"editTag"
+).value =
+"";
 
 
-  const aliases = [
-
-    ...(
-      Array.isArray(
-        oldConfig.aliases
-      )
-
-        ? oldConfig.aliases
-
-        : []
-    ),
-
-    exercise.name,
-
-    exercise.baseName
-
-  ];
-
-
-  config[
-    exercise.id
-  ] = {
-
-    name:
-      newName,
-
-    sets:
-      newSets,
-
-    aliases:[
-      ...new Set(
-        aliases
-      )
-    ]
-
-  };
-
-
-  setConfig(
-    config
-  );
-
-
-  closeEdit();
-
-
-  render();
-
-
-  document.getElementById(
-    "status"
-  ).innerText =
-    `✓ ${newName} · ${newSets}세트로 변경`;
+document.getElementById(
+"exerciseModal"
+).classList.add(
+"show"
+);
 
 }
 
 
-/* =========================
-   RESET EDIT
-========================= */
 
-function resetExercise(){
+/* 운동 편집 */
 
-  if(
-    !editing
-  ){
-    return;
-  }
+function openEditExercise(
+exerciseId
+){
+
+preserveDraftQuiet();
 
 
-  const id =
-    exerciseId(
-      editing.dayIndex,
-      editing.exerciseIndex
-    );
+const day =
+currentDayObj();
 
 
-  const config =
-    getConfig();
+const exercise =
+day.exercises.find(
+x =>
+x.id === exerciseId
+);
 
 
-  delete config[id];
+if(
+!exercise
+){
+return;
+}
 
 
-  setConfig(
-    config
-  );
+modalMode =
+"edit";
 
 
-  closeEdit();
+editingDayIndex =
+currentDay;
 
 
-  render();
+editingExerciseId =
+exerciseId;
 
 
-  document.getElementById(
-    "status"
-  ).innerText =
-    "✓ 기본값으로 복원";
+document.getElementById(
+"exerciseModalTitle"
+).textContent =
+"운동 편집";
+
+
+document.getElementById(
+"editName"
+).value =
+exercise.name;
+
+
+document.getElementById(
+"editSets"
+).value =
+exercise.sets;
+
+
+document.getElementById(
+"editReps"
+).value =
+exercise.reps || "";
+
+
+document.getElementById(
+"editTag"
+).value =
+exercise.tag || "";
+
+
+document.getElementById(
+"exerciseModal"
+).classList.add(
+"show"
+);
 
 }
 
 
-/* =========================
-   EXERCISE HISTORY MODAL
-========================= */
+
+function closeExerciseModal(){
+
+document.getElementById(
+"exerciseModal"
+).classList.remove(
+"show"
+);
+
+
+editingDayIndex =
+null;
+
+
+editingExerciseId =
+null;
+
+}
+
+
+
+/* 운동 추가/편집 저장 */
+
+function saveExerciseModal(){
+
+const name =
+document.getElementById(
+"editName"
+).value.trim();
+
+
+const sets =
+parseInt(
+document.getElementById(
+"editSets"
+).value,
+10
+);
+
+
+const reps =
+document.getElementById(
+"editReps"
+).value.trim();
+
+
+const tag =
+document.getElementById(
+"editTag"
+).value;
+
+
+if(
+!name
+){
+
+alert(
+"운동 이름을 입력하세요."
+);
+
+return;
+
+}
+
+
+if(
+!Number.isInteger(sets)
+||
+sets < 1
+||
+sets > 20
+){
+
+alert(
+"세트 수는 1~20 사이로 입력하세요."
+);
+
+return;
+
+}
+
+
+const day =
+routine[
+editingDayIndex
+];
+
+
+const wasAdd =
+modalMode === "add";
+
+
+if(
+wasAdd
+){
+
+day.exercises.push({
+
+id:
+uid(),
+
+name,
+
+sets,
+
+reps:
+reps || "8~12",
+
+tag,
+
+aliases:[]
+
+});
+
+}
+else{
+
+const exercise =
+day.exercises.find(
+x =>
+x.id === editingExerciseId
+);
+
+
+if(
+!exercise
+){
+return;
+}
+
+
+/*
+이전 이름은 alias에 저장.
+과거 기록 찾을 때 사용.
+*/
+
+exercise.aliases =
+[
+...new Set(
+[
+...(exercise.aliases || []),
+exercise.name
+]
+.filter(Boolean)
+)
+];
+
+
+exercise.name =
+name;
+
+
+exercise.sets =
+sets;
+
+
+exercise.reps =
+reps
+||
+exercise.reps
+||
+"8~12";
+
+
+exercise.tag =
+tag;
+
+}
+
+
+saveRoutine();
+
+
+closeExerciseModal();
+
+
+render();
+
+
+document.getElementById(
+"status"
+).textContent =
+wasAdd
+?
+"✓ 운동 추가 완료"
+:
+"✓ 운동 수정 완료";
+
+}
+
+
+
+/* 현재 루틴에서 삭제 */
+
+function deleteExercise(
+exerciseId
+){
+
+const day =
+currentDayObj();
+
+
+const exercise =
+day.exercises.find(
+x =>
+x.id === exerciseId
+);
+
+
+if(
+!exercise
+){
+return;
+}
+
+
+if(
+!confirm(
+`현재 루틴에서 '${exercise.name}'을 삭제할까요?\n과거 기록은 그대로 남습니다.`
+)
+){
+return;
+}
+
+
+preserveDraftQuiet();
+
+
+day.exercises =
+day.exercises.filter(
+x =>
+x.id !== exerciseId
+);
+
+
+saveRoutine();
+
+
+render();
+
+
+document.getElementById(
+"status"
+).textContent =
+"✓ 현재 루틴에서만 삭제됨 · 과거 기록 유지";
+
+}
+
+
+
+/* 운동별 기록 */
 
 function openExerciseHistory(
-  dayIndex,
-  exerciseIndex
+exerciseId
 ){
 
-  const exercise =
-    getExercise(
-      dayIndex,
-      exerciseIndex
-    );
+const day =
+currentDayObj();
 
 
-  const records =
-    getExerciseHistory(
-      dayIndex,
-      exerciseIndex
-    )
-    .slice()
-    .reverse();
+const exercise =
+day.exercises.find(
+x =>
+x.id === exerciseId
+);
 
 
-  document.getElementById(
-    "historyTitle"
-  ).innerText =
-    exercise.name;
+if(
+!exercise
+){
+return;
+}
 
 
-  const content =
-    document.getElementById(
-      "historyContent"
-    );
+const records =
+exerciseHistory(
+day,
+exercise
+)
+.slice()
+.reverse();
 
 
-  if(
-    !records.length
-  ){
-
-    content.innerHTML =
-      `
-
-        <div class="history-row">
-
-          기록 없음
-
-        </div>
-
-      `;
-
-  }
-  else{
-
-    content.innerHTML =
-      records
-      .map(
-        record => `
-
-          <div class="history-row">
-
-            <div class="history-date">
-
-              ${record.date}
-
-            </div>
+document.getElementById(
+"historyTitle"
+).textContent =
+exercise.name;
 
 
-            <div class="history-sets">
-
-              ${
-                record.sets
-                .map(
-                  formatSet
-                )
-                .join(
-                  "<br>"
-                )
-              }
-
-            </div>
-
-          </div>
-
-        `
-      )
-      .join("");
-
-  }
+const content =
+document.getElementById(
+"historyContent"
+);
 
 
-  document.getElementById(
-    "historyModal"
-  ).classList.add(
-    "show"
-  );
+if(
+!records.length
+){
+
+content.innerHTML =
+`
+
+<div class="empty">
+기록 없음
+</div>
+
+`;
+
+}
+else{
+
+content.innerHTML =
+records
+.map(
+record => `
+
+<div class="history-row">
+
+<div class="history-date">
+
+${esc(record.date)}
+
+</div>
+
+
+<div class="history-name">
+
+당시 운동명:
+${esc(record.name)}
+
+</div>
+
+
+<div class="history-sets">
+
+${
+record.sets
+.map(fmtSet)
+.join("<br>")
+}
+
+</div>
+
+</div>
+
+`
+)
+.join("");
 
 }
 
 
-/* =========================
-   ALL HISTORY
-========================= */
+document.getElementById(
+"historyModal"
+).classList.add(
+"show"
+);
+
+}
+
+
+
+/* 전체 기록 */
 
 function openAllHistory(){
 
-  const history =
-    getHistory()
-    .slice()
-    .reverse();
+const history =
+getHistory()
+.slice()
+.reverse();
 
 
-  document.getElementById(
-    "historyTitle"
-  ).innerText =
-    "전체 운동 기록";
+document.getElementById(
+"historyTitle"
+).textContent =
+"전체 운동 기록";
 
 
-  const content =
-    document.getElementById(
-      "historyContent"
-    );
+const content =
+document.getElementById(
+"historyContent"
+);
 
 
-  if(
-    !history.length
-  ){
+if(
+!history.length
+){
 
-    content.innerHTML =
-      `
+content.innerHTML =
+`
 
-        <div class="history-row">
+<div class="empty">
+기록 없음
+</div>
 
-          기록 없음
+`;
 
-        </div>
+}
+else{
 
-      `;
+content.innerHTML =
+history
+.map(
+session => `
 
-  }
-  else{
+<div class="history-row">
 
-    content.innerHTML =
-      history
-      .map(
-        session => {
+<div class="history-date">
 
-          const exerciseHTML =
-            (
-              session.exercises
-              ||
-              []
-            )
+${esc(session.date || "")}
 
-            .map(
-              exercise => {
-
-                const entered =
-                  (
-                    exercise.sets
-                    ||
-                    []
-                  )
-
-                  .filter(
-                    set =>
-                      set.weight !== ""
-                      ||
-                      set.reps !== ""
-                      ||
-                      set.rir !== ""
-                  );
+</div>
 
 
-                if(
-                  !entered.length
-                ){
-                  return "";
-                }
+<div class="history-day">
+
+${esc(session.day || "")}
+
+</div>
 
 
-                return `
+<div class="history-sets">
 
-                  <b>
-                    ${exercise.name}
-                  </b>
+${
+(session.exercises || [])
 
-                  <br>
+.map(
+exercise => {
 
-                  ${
-                    entered
-                    .map(
-                      formatSet
-                    )
-                    .join(
-                      "<br>"
-                    )
-                  }
+const entered =
+(exercise.sets || [])
 
-                `;
-
-              }
-            )
-
-            .filter(Boolean)
-
-            .join(
-              "<br><br>"
-            );
+.filter(
+set =>
+set.weight !== ""
+||
+set.reps !== ""
+||
+set.rir !== ""
+);
 
 
-          return `
-
-            <div class="history-row">
-
-              <div class="history-date">
-
-                ${session.date}
-
-              </div>
+if(
+!entered.length
+){
+return "";
+}
 
 
-              <div class="history-day">
+return `
 
-                ${session.day}
+<div class="history-name">
 
-              </div>
+${esc(exercise.name || "")}
 
+</div>
 
-              <div class="history-sets">
+${
+entered
+.map(fmtSet)
+.join("<br>")
+}
 
-                ${exerciseHTML}
+`;
 
-              </div>
+}
+)
 
-            </div>
+.filter(Boolean)
 
-          `;
+.join("<br><br>")
+}
 
-        }
-      )
+</div>
 
-      .join("");
+</div>
 
-  }
-
-
-  document.getElementById(
-    "historyModal"
-  ).classList.add(
-    "show"
-  );
+`
+)
+.join("");
 
 }
 
 
-/* =========================
-   HISTORY CLOSE
-========================= */
+document.getElementById(
+"historyModal"
+).classList.add(
+"show"
+);
+
+}
+
+
 
 function closeHistory(){
 
-  document.getElementById(
-    "historyModal"
-  ).classList.remove(
-    "show"
-  );
+document.getElementById(
+"historyModal"
+).classList.remove(
+"show"
+);
 
 }
 
 
-function historyBackground(
-  event
-){
 
-  if(
-    event.target.id ===
-    "historyModal"
-  ){
-
-    closeHistory();
-
-  }
-
-}
-
-
-/* =========================
-   BACKUP
-========================= */
+/* 백업 */
 
 function exportData(){
 
-  const data = {
+const data = {
 
-    version:
-      "rolling5-v1",
+version:
+"7day-dynamic-v4",
 
-    currentDay5:
-      currentDay,
+currentDay,
 
-    workoutHistory5:
-      getHistory(),
+routine,
 
-    routineConfig5:
-      getConfig(),
+history:
+getHistory(),
 
-    exportedAt:
-      new Date()
-      .toISOString()
+exportedAt:
+new Date()
+.toISOString()
 
-  };
+};
 
 
-  const json =
-    JSON.stringify(
-      data,
-      null,
-      2
-    );
-
-
-  const blob =
-    new Blob(
-      [json],
-      {
-        type:
-          "application/json"
-      }
-    );
-
-
-  const file =
-    new File(
-      [blob],
-      "workout-backup.json",
-      {
-        type:
-          "application/json"
-      }
-    );
-
-
-  if(
-    navigator.share
-    &&
-    navigator.canShare
-    &&
-    navigator.canShare({
-      files:[file]
-    })
-  ){
-
-    navigator.share({
-
-      title:
-        "Workout Backup",
-
-      files:[
-        file
-      ]
-
-    })
-    .catch(
-      () => {}
-    );
-
-  }
-  else{
-
-    const url =
-      URL.createObjectURL(
-        blob
-      );
-
-
-    const link =
-      document.createElement(
-        "a"
-      );
-
-
-    link.href =
-      url;
-
-
-    link.download =
-      "workout-backup.json";
-
-
-    link.click();
-
-
-    setTimeout(
-      () =>
-        URL.revokeObjectURL(
-          url
-        ),
-      1000
-    );
-
-  }
-
+const blob =
+new Blob(
+[
+JSON.stringify(
+data,
+null,
+2
+)
+],
+{
+type:"application/json"
 }
+);
 
 
-/* =========================
-   RESTORE
-========================= */
+const file =
+new File(
+[blob],
+"workout-backup.json",
+{
+type:"application/json"
+}
+);
 
-function restoreData(
-  event
+
+if(
+navigator.share
+&&
+navigator.canShare
+&&
+navigator.canShare({
+files:[file]
+})
 ){
 
-  const file =
-    event.target.files
-    ?.[0];
+navigator.share({
+
+title:
+"Workout Backup",
+
+files:[
+file
+]
+
+})
+.catch(
+() => {}
+);
+
+}
+else{
+
+const url =
+URL.createObjectURL(
+blob
+);
 
 
-  if(
-    !file
-  ){
-    return;
-  }
+const link =
+document.createElement(
+"a"
+);
 
 
-  const reader =
-    new FileReader();
+link.href =
+url;
 
 
-  reader.onload =
-    () => {
-
-      try{
-
-        const data =
-          JSON.parse(
-            reader.result
-          );
+link.download =
+"workout-backup.json";
 
 
-        if(
-          Array.isArray(
-            data.workoutHistory5
-          )
-        ){
-
-          setHistory(
-            data.workoutHistory5
-          );
-
-        }
+link.click();
 
 
-        if(
-          data.routineConfig5
-          &&
-          typeof data.routineConfig5 === "object"
-        ){
+setTimeout(
+() =>
+URL.revokeObjectURL(
+url
+),
+1000
+);
 
-          setConfig(
-            data.routineConfig5
-          );
-
-        }
-
-
-        if(
-          Number.isInteger(
-            data.currentDay5
-          )
-        ){
-
-          currentDay =
-            Math.max(
-              0,
-              Math.min(
-                routine.length - 1,
-                data.currentDay5
-              )
-            );
-
-
-          localStorage.setItem(
-            CURRENT_DAY_KEY,
-            currentDay
-          );
-
-        }
-
-
-        render();
-
-
-        document.getElementById(
-          "status"
-        ).innerText =
-          "✓ 백업 복원 완료";
-
-      }
-      catch{
-
-        alert(
-          "백업 파일을 읽을 수 없습니다."
-        );
-
-      }
-
-
-      event.target.value =
-        "";
-
-    };
-
-
-  reader.readAsText(
-    file
-  );
+}
 
 }
 
 
-/* =========================
-   START
-========================= */
+
+/* 복원 */
+
+function restoreData(
+event
+){
+
+const file =
+event.target.files?.[0];
+
+
+if(
+!file
+){
+return;
+}
+
+
+const reader =
+new FileReader();
+
+
+reader.onload =
+() => {
+
+try{
+
+const data =
+JSON.parse(
+reader.result
+);
+
+
+const incoming =
+Array.isArray(data.history)
+
+? data.history
+
+:
+Array.isArray(
+data.workoutHistory7
+)
+
+? data.workoutHistory7
+
+:
+Array.isArray(
+data.workoutHistory5
+)
+
+? data.workoutHistory5
+
+:
+null;
+
+
+if(
+!incoming
+){
+throw new Error();
+}
+
+
+if(
+!confirm(
+`백업 기록 ${incoming.length}개를 복원할까요?`
+)
+){
+return;
+}
+
+
+setHistory(
+incoming
+);
+
+
+if(
+Array.isArray(
+data.routine
+)
+&&
+data.routine.length
+){
+
+routine =
+data.routine;
+
+
+saveRoutine();
+
+}
+
+
+if(
+Number.isInteger(
+data.currentDay
+)
+){
+
+currentDay =
+Math.max(
+0,
+Math.min(
+routine.length - 1,
+data.currentDay
+)
+);
+
+
+localStorage.setItem(
+DAY_KEY,
+currentDay
+);
+
+}
+
+
+render();
+
+
+document.getElementById(
+"status"
+).textContent =
+"✓ 백업 복원 완료";
+
+}
+catch{
+
+alert(
+"백업 파일을 읽을 수 없습니다."
+);
+
+}
+
+
+event.target.value =
+"";
+
+};
+
+
+reader.readAsText(
+file
+);
+
+}
+
+
+
+/* 시작 */
 
 render();
 
